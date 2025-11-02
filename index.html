@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti, Mi Amor</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Cormorant+Garamond:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 25%, #ffd4e8 50%, #ffe8f5 75%, #fff0f8 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(255, 105, 180, 0.6);
+            animation: floatUp 8s linear infinite;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.3);
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(90vh) rotate(45deg) scale(1);
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(180deg) scale(0.8);
+                opacity: 0;
+            }
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, #fff, rgba(255, 182, 193, 0.8));
+            border-radius: 50%;
+            animation: sparkleAnim 3s ease-in-out infinite;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+        
+        @keyframes sparkleAnim {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .main-container {
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 60px 50px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.2),
+                        0 0 100px rgba(255, 182, 193, 0.1) inset;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            animation: fadeIn 1.5s ease-out, floatContainer 6s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes floatContainer {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .main-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 182, 193, 0.1) 0%, transparent 70%);
+            animation: rotateGlow 20s linear infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes rotateGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            color: #d81b60;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.2);
+            animation: titleGlow 3s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+        
+        @keyframes titleGlow {
+            0%, 100% {
+                text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.2),
+                            0 0 20px rgba(255, 105, 180, 0.1);
+            }
+            50% {
+                text-shadow: 2px 2px 8px rgba(255, 105, 180, 0.4),
+                            0 0 40px rgba(255, 105, 180, 0.2);
+            }
+        }
+        
+        .divider {
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff69b4, transparent);
+            margin: 20px auto 40px;
+            border-radius: 2px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 0.6;
+                transform: scaleX(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scaleX(1.2);
+            }
+        }
+        
+        .message {
+            font-size: 1.35em;
+            line-height: 2;
+            color: #6d4c5c;
+            text-align: justify;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+        
+        .message::first-letter {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #d81b60;
+            float: left;
+            line-height: 1;
+            margin: 5px 10px 0 0;
+        }
+        
+        .signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            color: #d81b60;
+            text-align: right;
+            margin-top: 40px;
+            font-style: italic;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .decorative-heart {
+            font-size: 2em;
+            color: #ff69b4;
+            text-align: center;
+            margin: 30px 0;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25%, 75% {
+                transform: scale(1.1);
+            }
+            50% {
+                transform: scale(1.15);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 40px 30px;
+                border-radius: 20px;
+            }
+            
+            h1 {
+                font-size: 2.5em;
+            }
+            
+            .message {
+                font-size: 1.2em;
+                line-height: 1.8;
+                text-align: left;
+            }
+            
+            .signature {
+                font-size: 1.5em;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .main-container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .message {
+                font-size: 1.1em;
+            }
+            
+            .signature {
+                font-size: 1.3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <div class="content-wrapper">
+        <div class="main-container">
+            <h1>Para Ti, Mi Amor Eterno</h1>
+            <div class="divider"></div>
+            
+            <p class="message">
+                Desde el momento en que entraste en mi vida, todo cambió de una manera que nunca imaginé posible. Fue como si el universo conspirara para que nuestros caminos se cruzaran, y desde entonces, cada día junto a ti ha sido una bendición que atesoro en lo más profundo de mi corazón. No existen palabras suficientes en este mundo para describir la inmensidad de lo que siento por ti, pero intentaré plasmar aquí todo lo que mi alma guarda con tanto amor.
+            </p>
+            
+            <p class="message">
+                Eres la luz que ilumina mis días más oscuros, la calma en medio de mis tormentas, y la razón por la que cada mañana despierto con una sonrisa. Tu presencia ha transformado mi existencia de maneras que jamás pensé experimentar. Contigo he descubierto lo que significa amar de verdad, sin reservas, sin miedos, con todo mi ser. Has llenado cada espacio vacío de mi vida con tu ternura, tu risa, tu esencia única e irreemplazable.
+            </p>
+            
+            <p class="message">
+                Agradezco infinitamente cada momento compartido, cada conversación, cada mirada cómplice, cada abrazo que me hace sentir que estoy exactamente donde debo estar. Has sido mi compañera, mi confidente, mi mejor amiga y mi amor verdadero. En tus ojos encuentro paz, en tu voz encuentro música, y en tu corazón he encontrado mi hogar. No hay lugar en el mundo donde prefiera estar que a tu lado.
+            </p>
+            
+            <p class="message">
+                Quiero que sepas que mi amor por ti crece cada día, se fortalece con cada experiencia que vivimos juntos, y se profundiza con cada obstáculo que superamos de la mano. Eres mi presente más hermoso y el futuro que quiero construir. Prometo amarte con la misma intensidad hoy, mañana y todos los días que nos regale la vida. Prometo cuidarte, respetarte, apoyarte en cada sueño y estar a tu lado en cada paso del camino.
+            </p>
+            
+            <p class="message">
+                Quiero envejecer contigo, crear miles de recuerdos más, construir una vida llena de amor, risas y complicidad. Quiero ser tu refugio cuando el mundo sea difícil, tu celebración cuando la vida nos sonría, y tu compañero eterno en esta hermosa aventura que es amarnos. Eres todo lo que siempre soñé y mucho más de lo que podría haber imaginado. Eres mi amor verdadero, mi alma gemela, mi para siempre.
+            </p>
+            
+            <div class="decorative-heart">❤️</div>
+            
+            <p class="signature">
+                Con todo mi amor, hoy y siempre
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        const heartsContainer = document.getElementById('heartsContainer');
+        const heartSymbols = ['❤️', '💕', '💖', '💗', '💓', '💝'];
+        
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            heartsContainer.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 10000);
+        }
+        
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 3 + 's';
+            heartsContainer.appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 3000);
+        }
+        
+        setInterval(createHeart, 800);
+        setInterval(createSparkle, 500);
+        
+        for (let i = 0; i < 8; i++) {
+            setTimeout(createHeart, i * 200);
+        }
+        
+        for (let i = 0; i < 15; i++) {
+            setTimeout(createSparkle, i * 100);
+        }
+    </script>
+</body>
+</html>
